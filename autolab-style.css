@@ -1,0 +1,1380 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🚀 AutoLab - تصميم متجر سلة الاحترافي
+   أعمالك تعمل عنك | نبتكر حلولاً ذكية لأتمتة أعمالك وزيادة كفاءتها
+   
+   الألوان الأساسية:
+   - الوردي/الفوشيا: #FF00FF → #FF1493
+   - البرتقالي: #FF6B35 → #FF8C00
+   - الخلفية الداكنة: #1A1A2E → #16213E → #0F0F1A
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   ✨ المتغيرات الأساسية - CSS Variables
+   ═══════════════════════════════════════════════════════════════════════════════ */
+:root {
+    /* الألوان الأساسية */
+    --autolab-pink: #FF1493;
+    --autolab-magenta: #FF00FF;
+    --autolab-orange: #FF6B35;
+    --autolab-orange-light: #FF8C00;
+    
+    /* الخلفيات */
+    --bg-dark: #1A1A2E;
+    --bg-darker: #0F0F1A;
+    --bg-card: #16213E;
+    --bg-hover: #1F2937;
+    
+    /* التدرجات */
+    --gradient-main: linear-gradient(135deg, #FF1493 0%, #FF6B35 50%, #FF8C00 100%);
+    --gradient-pink-orange: linear-gradient(90deg, #FF00FF 0%, #FF1493 30%, #FF6B35 70%, #FF8C00 100%);
+    --gradient-glow: linear-gradient(135deg, rgba(255,20,147,0.3) 0%, rgba(255,107,53,0.3) 100%);
+    --gradient-text: linear-gradient(135deg, #FF1493 0%, #FF8C00 100%);
+    
+    /* النصوص */
+    --text-primary: #FFFFFF;
+    --text-secondary: #B8B8D0;
+    --text-muted: #8888AA;
+    
+    /* الظلال والتوهج */
+    --glow-pink: 0 0 30px rgba(255, 20, 147, 0.4);
+    --glow-orange: 0 0 30px rgba(255, 107, 53, 0.4);
+    --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 20px 60px rgba(255, 20, 147, 0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🎨 الخلفية العامة للمتجر
+   ═══════════════════════════════════════════════════════════════════════════════ */
+body,
+.store-body,
+#app {
+    background: var(--bg-darker) !important;
+    background-image: 
+        radial-gradient(ellipse at 20% 20%, rgba(255, 20, 147, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(22, 33, 62, 0.5) 0%, transparent 70%) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Cairo', 'Tajawal', sans-serif !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📱 الهيدر - Header
+   ═══════════════════════════════════════════════════════════════════════════════ */
+header,
+.header,
+.store-header,
+.main-header,
+.s-header,
+#header {
+    background: linear-gradient(180deg, var(--bg-darker) 0%, rgba(15, 15, 26, 0.95) 100%) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 20, 147, 0.2) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), 0 0 50px rgba(255, 20, 147, 0.1) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+/* حجم وتأثيرات الشعار */
+.header-logo img,
+.store-logo img,
+.logo img,
+header img[alt*="logo"],
+.s-header-logo img {
+    max-height: 70px !important;
+    height: auto !important;
+    filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.5)) !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+}
+
+.header-logo img:hover,
+.store-logo img:hover,
+.logo img:hover {
+    filter: drop-shadow(0 0 25px rgba(255, 20, 147, 0.8)) drop-shadow(0 0 40px rgba(255, 107, 53, 0.5)) !important;
+    transform: scale(1.05) !important;
+}
+
+/* تحريك الشعار - Animation */
+@keyframes logoGlow {
+    0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 20, 147, 0.5)); }
+    50% { filter: drop-shadow(0 0 25px rgba(255, 107, 53, 0.7)); }
+}
+
+.header-logo img,
+.store-logo img {
+    animation: logoGlow 3s ease-in-out infinite !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🔗 قائمة التنقل - Navigation
+   ═══════════════════════════════════════════════════════════════════════════════ */
+nav a,
+.nav-link,
+.main-nav a,
+.menu-item a,
+.s-nav a,
+header nav a {
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    text-decoration: none !important;
+    padding: 10px 18px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+nav a:hover,
+.nav-link:hover,
+.main-nav a:hover,
+.menu-item a:hover {
+    color: var(--text-primary) !important;
+    background: var(--gradient-glow) !important;
+    box-shadow: var(--glow-pink) !important;
+}
+
+nav a::after,
+.nav-link::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    width: 0 !important;
+    height: 2px !important;
+    background: var(--gradient-main) !important;
+    transition: all 0.3s ease !important;
+    transform: translateX(-50%) !important;
+}
+
+nav a:hover::after,
+.nav-link:hover::after {
+    width: 80% !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🛒 أيقونات الهيدر (السلة، البحث، المستخدم)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.header-icons i,
+.header-icons svg,
+.sicon-cart,
+.sicon-search,
+.sicon-user,
+.cart-icon,
+.search-icon,
+header i,
+header svg {
+    color: var(--text-secondary) !important;
+    font-size: 22px !important;
+    transition: all 0.3s ease !important;
+}
+
+.header-icons i:hover,
+.header-icons svg:hover,
+.sicon-cart:hover,
+.sicon-search:hover,
+.sicon-user:hover {
+    color: var(--autolab-pink) !important;
+    transform: scale(1.15) !important;
+    filter: drop-shadow(0 0 10px rgba(255, 20, 147, 0.6)) !important;
+}
+
+/* تغيير أيقونة السلة */
+.sicon-cart:before {
+    content: "\f07a" !important;
+    font-family: "Font Awesome 6 Free", FontAwesome !important;
+    font-weight: 900 !important;
+}
+
+/* عداد السلة */
+.cart-count,
+.cart-badge,
+.header-cart-count {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.5) !important;
+    animation: pulse 2s infinite !important;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🔍 شريط البحث
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.search-input,
+.search-box input,
+input[type="search"],
+.header-search input {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 12px !important;
+    color: var(--text-primary) !important;
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    transition: all 0.3s ease !important;
+}
+
+.search-input:focus,
+.search-box input:focus,
+input[type="search"]:focus {
+    border-color: var(--autolab-pink) !important;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.3), inset 0 0 10px rgba(255, 20, 147, 0.1) !important;
+    outline: none !important;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🖼️ البانرات والسلايدر
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.banner,
+.slider,
+.hero-section,
+.main-banner,
+.s-slider,
+.swiper-slide {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-card), 0 0 60px rgba(255, 20, 147, 0.15) !important;
+    margin: 20px auto !important;
+}
+
+.banner img,
+.slider img,
+.hero-section img {
+    transition: transform 0.5s ease !important;
+}
+
+.banner:hover img,
+.slider:hover img {
+    transform: scale(1.03) !important;
+}
+
+/* نقاط السلايدر */
+.swiper-pagination-bullet,
+.slider-dot {
+    background: var(--text-muted) !important;
+    opacity: 0.5 !important;
+    transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active,
+.slider-dot.active {
+    background: var(--gradient-main) !important;
+    opacity: 1 !important;
+    width: 25px !important;
+    border-radius: 10px !important;
+}
+
+/* أسهم السلايدر */
+.swiper-button-next,
+.swiper-button-prev,
+.slider-arrow {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 50% !important;
+    width: 45px !important;
+    height: 45px !important;
+    color: var(--autolab-pink) !important;
+    transition: all 0.3s ease !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    box-shadow: var(--glow-pink) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📦 بطاقات المنتجات - Product Cards
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.product-card,
+.product-item,
+.product-block,
+.s-product-card,
+.product-entry {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    box-shadow: var(--shadow-card) !important;
+    position: relative !important;
+}
+
+.product-card::before,
+.product-item::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 3px !important;
+    background: var(--gradient-main) !important;
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.product-card:hover,
+.product-item:hover {
+    transform: translateY(-10px) !important;
+    border-color: rgba(255, 20, 147, 0.4) !important;
+    box-shadow: var(--shadow-hover), 0 0 40px rgba(255, 20, 147, 0.2) !important;
+}
+
+.product-card:hover::before,
+.product-item:hover::before {
+    opacity: 1 !important;
+}
+
+/* صورة المنتج */
+.product-image,
+.product-img,
+.product-card img,
+.product-item img {
+    transition: transform 0.5s ease !important;
+    border-radius: 16px 16px 0 0 !important;
+}
+
+.product-card:hover .product-image,
+.product-card:hover img,
+.product-item:hover img {
+    transform: scale(1.08) !important;
+}
+
+/* اسم المنتج */
+.product-title,
+.product-name,
+.product-card h3,
+.product-card h4,
+.product-item h3 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    margin: 12px 0 8px !important;
+    transition: color 0.3s ease !important;
+}
+
+.product-card:hover .product-title,
+.product-card:hover .product-name {
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* سعر المنتج */
+.product-price,
+.price,
+.product-card .price,
+.s-product-card-price {
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 800 !important;
+    font-size: 20px !important;
+}
+
+/* السعر القديم (المشطوب) */
+.old-price,
+.price-old,
+.was-price,
+.product-price del {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+    text-decoration: line-through !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🏷️ شارات المنتجات (جديد، خصم، الأكثر مبيعاً)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.product-badge,
+.badge,
+.product-tag,
+.discount-badge,
+.sale-badge {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    font-weight: 700 !important;
+    font-size: 12px !important;
+    padding: 6px 14px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4) !important;
+    text-transform: uppercase !important;
+}
+
+.badge-new,
+.new-badge {
+    background: linear-gradient(135deg, #00C9A7 0%, #00B4D8 100%) !important;
+}
+
+.badge-sale,
+.discount-badge {
+    background: var(--gradient-main) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🛍️ أزرار إضافة للسلة والأزرار العامة
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.btn,
+.button,
+.add-to-cart,
+.btn-primary,
+.s-btn,
+button[type="submit"],
+.checkout-btn {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 14px 28px !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.35) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.btn::before,
+.button::before,
+.add-to-cart::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent) !important;
+    transition: left 0.5s ease !important;
+}
+
+.btn:hover,
+.button:hover,
+.add-to-cart:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 12px 35px rgba(255, 20, 147, 0.5), 0 0 40px rgba(255, 107, 53, 0.3) !important;
+}
+
+.btn:hover::before,
+.button:hover::before,
+.add-to-cart:hover::before {
+    left: 100% !important;
+}
+
+/* زر ثانوي */
+.btn-secondary,
+.btn-outline {
+    background: transparent !important;
+    border: 2px solid var(--autolab-pink) !important;
+    color: var(--autolab-pink) !important;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    border-color: transparent !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📂 التصنيفات - Categories
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.category-card,
+.category-item,
+.category-block {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 16px !important;
+    padding: 25px !important;
+    text-align: center !important;
+    transition: all 0.4s ease !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.category-card::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4px !important;
+    background: var(--gradient-main) !important;
+    transform: scaleX(0) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.category-card:hover {
+    transform: translateY(-8px) !important;
+    border-color: var(--autolab-pink) !important;
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.category-card:hover::after {
+    transform: scaleX(1) !important;
+}
+
+.category-title,
+.category-name {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    margin-top: 15px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   ⭐ التقييمات والنجوم
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.rating,
+.stars,
+.product-rating,
+.review-stars {
+    color: var(--autolab-orange) !important;
+}
+
+.rating i,
+.stars i,
+.sicon-star,
+.fa-star {
+    color: var(--autolab-orange) !important;
+    text-shadow: 0 0 10px rgba(255, 107, 53, 0.5) !important;
+}
+
+.rating-empty,
+.star-empty {
+    color: var(--text-muted) !important;
+}
+
+/* تغيير شكل النجوم */
+.sicon-star:before,
+.rating i:before {
+    content: "\f005" !important;
+    font-family: "Font Awesome 6 Free", FontAwesome !important;
+    font-weight: 900 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   ✨ مميزات المتجر - Store Features
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.features,
+.store-features,
+.features-section,
+.s-features {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    margin: 40px 0 !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+}
+
+.feature-item,
+.feature-card {
+    text-align: center !important;
+    padding: 25px !important;
+    transition: all 0.3s ease !important;
+    border-radius: 16px !important;
+}
+
+.feature-item:hover {
+    background: var(--gradient-glow) !important;
+    transform: translateY(-5px) !important;
+}
+
+.feature-icon,
+.feature-item i,
+.feature-item svg {
+    font-size: 45px !important;
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    margin-bottom: 15px !important;
+    display: block !important;
+}
+
+.feature-title,
+.feature-item h4 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    margin-bottom: 8px !important;
+}
+
+.feature-desc,
+.feature-item p {
+    color: var(--text-secondary) !important;
+    font-size: 14px !important;
+}
+
+/* تغيير أيقونات المميزات */
+.sicon-shipping:before { content: "\f0d1" !important; font-family: "Font Awesome 6 Free", FontAwesome !important; font-weight: 900 !important; }
+.sicon-return:before { content: "\f2ea" !important; font-family: "Font Awesome 6 Free", FontAwesome !important; font-weight: 900 !important; }
+.sicon-payment:before { content: "\f09d" !important; font-family: "Font Awesome 6 Free", FontAwesome !important; font-weight: 900 !important; }
+.sicon-support:before { content: "\f095" !important; font-family: "Font Awesome 6 Free", FontAwesome !important; font-weight: 900 !important; }
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📄 صفحة المنتج - Product Page
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.product-page,
+.product-details,
+.single-product {
+    background: var(--bg-darker) !important;
+}
+
+.product-gallery,
+.product-images {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+.product-info-section,
+.product-details-info {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+}
+
+/* خيارات المنتج */
+.product-options,
+.product-variants {
+    margin: 20px 0 !important;
+}
+
+.option-item,
+.variant-option {
+    background: var(--bg-hover) !important;
+    border: 2px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    margin: 5px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    color: var(--text-secondary) !important;
+}
+
+.option-item:hover,
+.option-item.selected,
+.variant-option:hover,
+.variant-option.active {
+    background: var(--gradient-glow) !important;
+    border-color: var(--autolab-pink) !important;
+    color: var(--text-primary) !important;
+}
+
+/* الكمية */
+.quantity-selector,
+.qty-input {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    padding: 10px !important;
+}
+
+.quantity-btn,
+.qty-btn {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    width: 40px !important;
+    height: 40px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+.quantity-btn:hover {
+    transform: scale(1.1) !important;
+    box-shadow: var(--glow-pink) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🛒 سلة التسوق - Cart
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.cart-page,
+.cart-section,
+.shopping-cart {
+    background: var(--bg-darker) !important;
+}
+
+.cart-item,
+.cart-product {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+    border-radius: 16px !important;
+    padding: 20px !important;
+    margin-bottom: 15px !important;
+    transition: all 0.3s ease !important;
+}
+
+.cart-item:hover {
+    border-color: rgba(255, 20, 147, 0.3) !important;
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.1) !important;
+}
+
+.cart-summary,
+.cart-total {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 20px !important;
+    padding: 25px !important;
+}
+
+.cart-total-row {
+    display: flex !important;
+    justify-content: space-between !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: var(--text-secondary) !important;
+}
+
+.cart-total-row.total {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 20px !important;
+    border-bottom: none !important;
+}
+
+.cart-total-row.total span:last-child {
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   💳 صفحة الدفع - Checkout
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.checkout-page,
+.checkout-section {
+    background: var(--bg-darker) !important;
+}
+
+.checkout-form {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+}
+
+.form-group label,
+.checkout-label {
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+.form-control,
+.checkout-input,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    background: var(--bg-hover) !important;
+    border: 1px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 10px !important;
+    color: var(--text-primary) !important;
+    padding: 14px 18px !important;
+    font-size: 15px !important;
+    width: 100% !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-control:focus,
+.checkout-input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--autolab-pink) !important;
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.2) !important;
+    outline: none !important;
+}
+
+/* طرق الدفع */
+.payment-methods,
+.payment-options {
+    margin-top: 25px !important;
+}
+
+.payment-method,
+.payment-option {
+    background: var(--bg-hover) !important;
+    border: 2px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 18px !important;
+    margin-bottom: 10px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.payment-method:hover,
+.payment-method.selected {
+    border-color: var(--autolab-pink) !important;
+    background: var(--gradient-glow) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📱 القائمة الجانبية - Side Menu (Mobile)
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.side-menu,
+.mobile-menu,
+.off-canvas-menu,
+.drawer-menu {
+    background: var(--bg-darker) !important;
+    border-left: 1px solid rgba(255, 20, 147, 0.2) !important;
+}
+
+.side-menu-header {
+    background: var(--bg-card) !important;
+    padding: 25px !important;
+    border-bottom: 1px solid rgba(255, 20, 147, 0.2) !important;
+}
+
+.side-menu-item,
+.mobile-menu-item {
+    color: var(--text-secondary) !important;
+    padding: 15px 25px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.3s ease !important;
+}
+
+.side-menu-item:hover,
+.mobile-menu-item:hover {
+    background: var(--gradient-glow) !important;
+    color: var(--text-primary) !important;
+    padding-right: 35px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   👤 صفحة الحساب - Account Page
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.account-page,
+.user-dashboard {
+    background: var(--bg-darker) !important;
+}
+
+.account-sidebar,
+.account-menu {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 25px !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+}
+
+.account-menu-item {
+    color: var(--text-secondary) !important;
+    padding: 15px 20px !important;
+    border-radius: 10px !important;
+    margin-bottom: 5px !important;
+    transition: all 0.3s ease !important;
+}
+
+.account-menu-item:hover,
+.account-menu-item.active {
+    background: var(--gradient-glow) !important;
+    color: var(--text-primary) !important;
+}
+
+.account-content {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📜 الفوتر - Footer
+   ═══════════════════════════════════════════════════════════════════════════════ */
+footer,
+.footer,
+.store-footer,
+.main-footer,
+.s-footer {
+    background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-darker) 100%) !important;
+    border-top: 1px solid rgba(255, 20, 147, 0.2) !important;
+    padding: 60px 0 30px !important;
+    margin-top: 60px !important;
+}
+
+.footer-title,
+footer h4,
+footer h3 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    margin-bottom: 20px !important;
+    position: relative !important;
+    padding-bottom: 10px !important;
+}
+
+.footer-title::after,
+footer h4::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 40px !important;
+    height: 3px !important;
+    background: var(--gradient-main) !important;
+    border-radius: 2px !important;
+}
+
+footer a,
+.footer-link,
+.footer-menu a {
+    color: var(--text-secondary) !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+    display: block !important;
+    padding: 8px 0 !important;
+}
+
+footer a:hover,
+.footer-link:hover {
+    color: var(--autolab-pink) !important;
+    padding-right: 10px !important;
+}
+
+/* أيقونات السوشيال ميديا */
+.social-icons,
+.footer-social {
+    display: flex !important;
+    gap: 15px !important;
+    margin-top: 20px !important;
+}
+
+.social-icon,
+.footer-social a {
+    width: 45px !important;
+    height: 45px !important;
+    background: var(--bg-hover) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--text-secondary) !important;
+    transition: all 0.3s ease !important;
+}
+
+.social-icon:hover,
+.footer-social a:hover {
+    background: var(--gradient-main) !important;
+    border-color: transparent !important;
+    color: white !important;
+    transform: translateY(-5px) !important;
+    box-shadow: var(--glow-pink) !important;
+}
+
+/* الشريط السفلي */
+.footer-bottom,
+.copyright-bar {
+    background: var(--bg-darker) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    padding: 20px 0 !important;
+    margin-top: 40px !important;
+    text-align: center !important;
+}
+
+.footer-bottom p,
+.copyright-text {
+    color: var(--text-muted) !important;
+    font-size: 14px !important;
+}
+
+/* شعارات الدفع */
+.payment-icons,
+.footer-payments {
+    display: flex !important;
+    gap: 12px !important;
+    justify-content: center !important;
+    margin-top: 15px !important;
+    filter: grayscale(50%) !important;
+    opacity: 0.7 !important;
+    transition: all 0.3s ease !important;
+}
+
+.payment-icons:hover,
+.footer-payments:hover {
+    filter: grayscale(0%) !important;
+    opacity: 1 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   💬 مراجعات العملاء - Customer Reviews
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.reviews-section,
+.testimonials {
+    background: var(--bg-card) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    margin: 40px 0 !important;
+}
+
+.review-card,
+.testimonial-card {
+    background: var(--bg-hover) !important;
+    border: 1px solid rgba(255, 20, 147, 0.15) !important;
+    border-radius: 16px !important;
+    padding: 25px !important;
+    transition: all 0.3s ease !important;
+}
+
+.review-card:hover {
+    border-color: rgba(255, 20, 147, 0.3) !important;
+    transform: translateY(-5px) !important;
+}
+
+.reviewer-name,
+.review-author {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+.review-text,
+.review-content {
+    color: var(--text-secondary) !important;
+    line-height: 1.7 !important;
+    font-style: italic !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📧 النشرة البريدية - Newsletter
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.newsletter,
+.newsletter-section {
+    background: var(--gradient-glow) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    text-align: center !important;
+    margin: 40px 0 !important;
+}
+
+.newsletter-title {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    font-size: 24px !important;
+    margin-bottom: 15px !important;
+}
+
+.newsletter-form {
+    display: flex !important;
+    gap: 15px !important;
+    max-width: 500px !important;
+    margin: 0 auto !important;
+}
+
+.newsletter-input {
+    flex: 1 !important;
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 12px !important;
+    padding: 14px 20px !important;
+    color: var(--text-primary) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🔔 الإشعارات والتنبيهات - Notifications
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.notification,
+.alert,
+.toast {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 12px !important;
+    padding: 18px 25px !important;
+    box-shadow: var(--shadow-card) !important;
+    color: var(--text-primary) !important;
+}
+
+.notification-success,
+.alert-success {
+    border-color: #00C9A7 !important;
+    background: linear-gradient(135deg, rgba(0, 201, 167, 0.1) 0%, var(--bg-card) 100%) !important;
+}
+
+.notification-error,
+.alert-error {
+    border-color: #FF4757 !important;
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.1) 0%, var(--bg-card) 100%) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📦 صندوق البحث المنبثق - Search Modal
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.search-modal,
+.search-overlay {
+    background: rgba(15, 15, 26, 0.95) !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+.search-modal-content {
+    background: var(--bg-card) !important;
+    border: 1px solid rgba(255, 20, 147, 0.3) !important;
+    border-radius: 20px !important;
+    padding: 30px !important;
+    box-shadow: 0 0 60px rgba(255, 20, 147, 0.2) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🎯 شاشة التحميل - Loading Screen
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.loading,
+.loader,
+.spinner {
+    border: 3px solid rgba(255, 20, 147, 0.2) !important;
+    border-top-color: var(--autolab-pink) !important;
+    border-radius: 50% !important;
+    animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* شاشة افتتاحية */
+.splash-screen,
+.preloader {
+    background: var(--bg-darker) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📱 التجاوب - Responsive Design
+   ═══════════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .header-logo img,
+    .store-logo img {
+        max-height: 50px !important;
+    }
+    
+    .product-card,
+    .product-item {
+        border-radius: 15px !important;
+    }
+    
+    .btn,
+    .button {
+        padding: 12px 20px !important;
+        font-size: 14px !important;
+    }
+    
+    footer {
+        padding: 40px 0 20px !important;
+    }
+    
+    .newsletter-form {
+        flex-direction: column !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🌟 تأثيرات إضافية - Extra Effects
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+/* توهج النصوص المتدرجة */
+.gradient-text,
+.highlight-text {
+    background: var(--gradient-text) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* خط فاصل متدرج */
+.divider,
+hr {
+    border: none !important;
+    height: 2px !important;
+    background: var(--gradient-main) !important;
+    opacity: 0.3 !important;
+    margin: 30px 0 !important;
+}
+
+/* سكرول بار مخصص */
+::-webkit-scrollbar {
+    width: 10px !important;
+    height: 10px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-darker) !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient-main) !important;
+    border-radius: 5px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--autolab-pink) !important;
+}
+
+/* تحديد النص */
+::selection {
+    background: rgba(255, 20, 147, 0.3) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🎨 العناوين والنصوص
+   ═══════════════════════════════════════════════════════════════════════════════ */
+h1, h2, h3, h4, h5, h6,
+.title,
+.heading,
+.section-title {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+}
+
+.section-title,
+.page-title {
+    position: relative !important;
+    display: inline-block !important;
+    padding-bottom: 15px !important;
+}
+
+.section-title::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    right: 0 !important;
+    width: 60px !important;
+    height: 4px !important;
+    background: var(--gradient-main) !important;
+    border-radius: 2px !important;
+}
+
+p,
+.text,
+.description {
+    color: var(--text-secondary) !important;
+    line-height: 1.8 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🎁 كوبونات الخصم
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.coupon-box,
+.promo-code {
+    background: var(--bg-card) !important;
+    border: 2px dashed rgba(255, 20, 147, 0.4) !important;
+    border-radius: 12px !important;
+    padding: 15px 20px !important;
+}
+
+.coupon-input {
+    background: var(--bg-hover) !important;
+    border: 1px solid rgba(255, 20, 147, 0.2) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+    padding: 12px 15px !important;
+}
+
+.coupon-btn,
+.apply-coupon {
+    background: var(--gradient-main) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 20px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   📋 جداول البيانات
+   ═══════════════════════════════════════════════════════════════════════════════ */
+table {
+    background: var(--bg-card) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    width: 100% !important;
+}
+
+th {
+    background: var(--bg-hover) !important;
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    padding: 15px !important;
+    text-align: right !important;
+}
+
+td {
+    color: var(--text-secondary) !important;
+    padding: 15px !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+tr:hover td {
+    background: var(--gradient-glow) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   🏷️ تاب/تبويب - Tabs
+   ═══════════════════════════════════════════════════════════════════════════════ */
+.tabs,
+.tab-list {
+    display: flex !important;
+    gap: 10px !important;
+    border-bottom: 2px solid rgba(255, 20, 147, 0.2) !important;
+    margin-bottom: 25px !important;
+}
+
+.tab,
+.tab-item {
+    color: var(--text-secondary) !important;
+    padding: 15px 25px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+.tab::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: -2px !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 3px !important;
+    background: var(--gradient-main) !important;
+    transform: scaleX(0) !important;
+    transition: transform 0.3s ease !important;
+}
+
+.tab:hover,
+.tab.active {
+    color: var(--text-primary) !important;
+}
+
+.tab.active::after,
+.tab:hover::after {
+    transform: scaleX(1) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   نهاية الكود | End of CSS Code
+   تم التصميم بواسطة AutoLab 🚀
+   ═══════════════════════════════════════════════════════════════════════════════ */
